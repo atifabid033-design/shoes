@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details · APEX Footwear</title>
+<meta name="description" content="Explore detailed specifications, multi-angle images, and customer reviews for APEX footwear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="products pictures/logo.png" alt="Logo" class="logo-img">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="products.html" class="nav-link active">Products</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-nav-auth auth-toggle-btn">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="signin-btn-text">Sign In</span>
+      </button>
+      <button class="icon-btn cart-toggle-btn" aria-label="View Cart">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.5 3h2l2.7 12.6a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+        <span class="cart-badge" style="display:none;">0</span>
+      </button>
+      <a href="orders.html" class="icon-btn" aria-label="View Orders" title="View Orders">
+        <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="mobile-link">Home</a>
+  <a href="products.html" class="mobile-link active">Products</a>
+  <a href="about.html" class="mobile-link">About</a>
+  <a href="contact.html" class="mobile-link">Contact</a>
+  <a href="#" class="mobile-link auth-toggle-btn">Sign In / Account</a>
+</div>
+
+<main class="wrap pdp-page-container">
+  <!-- Breadcrumb Navigation -->
+  <div style="margin-bottom: 24px; font-size: 13.5px; color: var(--text-muted);">
+    <a href="index.html" style="color: var(--text-secondary);">Home</a> / 
+    <a href="products.html" style="color: var(--text-secondary);">Products</a> / 
+    <span id="pdpBreadcrumbTitle" style="color: var(--orange);">Product Details</span>
+  </div>
+
+  <!-- Product Main Card -->
+  <div class="pdp-standalone-card">
+    <div class="pdp-grid">
+      <!-- Left: Gallery -->
+      <div>
+        <div class="pdp-gallery-main">
+          <img id="pdpMainImg" src="" alt="Main Product Image">
+        </div>
+        <div class="pdp-thumbnails" id="pdpThumbnailsRow"></div>
+      </div>
+
+      <!-- Right: Product Details -->
+      <div class="pdp-details">
+        <span class="product-card-category" id="pdpCategory">Category</span>
+        <h1 id="pdpTitle" style="font-size: clamp(24px, 3.5vw, 36px); margin-top: 6px;">Product Name</h1>
+        <div class="pdp-price" id="pdpPrice">Rs. 0</div>
+        <p class="pdp-desc" id="pdpDesc">Product description loading...</p>
+        
+        <div class="qty-row">
+          <span style="font-weight: 600; font-size: 14px; color: #fff;">Quantity:</span>
+          <div class="qty-selector">
+            <button type="button" class="qty-btn" onclick="adjustPdpQty(-1)">−</button>
+            <span class="qty-val" id="pdpQtyVal">1</span>
+            <button type="button" class="qty-btn" onclick="adjustPdpQty(1)">+</button>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <button class="btn btn-outline" id="pdpAddToCartBtn">Add to Cart</button>
+          <button class="btn btn-primary" id="pdpBuyNowBtn">Buy Now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Write a Review Section -->
+  <section class="reviews-section">
+    <div class="reviews-header">
+      <div>
+        <h2 style="font-size: 24px; font-weight: 800;">Customer Reviews & Ratings</h2>
+        <p style="font-size: 14px; color: var(--text-secondary); margin-top: 4px;">Read verified feedback or share your experience with this model.</p>
+      </div>
+    </div>
+
+    <!-- Review Submission Form -->
+    <div style="background: var(--bg-navy); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 28px; margin-bottom: 40px;">
+      <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 16px; color: #fff;">Write a Review</h3>
+      <form id="reviewForm" onsubmit="handleReviewSubmit(event)">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div class="form-group">
+            <label>Your Name *</label>
+            <input type="text" id="reviewAuthor" required placeholder="John Doe" class="form-control">
+          </div>
+
+          <div class="form-group">
+            <label>Star Rating *</label>
+            <div class="star-picker" id="starPicker">
+              <span data-star="1" onclick="setRating(1)">★</span>
+              <span data-star="2" onclick="setRating(2)">★</span>
+              <span data-star="3" onclick="setRating(3)">★</span>
+              <span data-star="4" onclick="setRating(4)">★</span>
+              <span data-star="5" onclick="setRating(5)" class="active">★</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Your Review *</label>
+          <textarea id="reviewText" required placeholder="Write your honest review regarding comfort, durability, and fit..." class="form-control" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-sm" style="padding: 10px 24px;">Submit Review</button>
+      </form>
+    </div>
+
+    <!-- Reviews List Display -->
+    <div class="reviews-list" id="reviewsListContainer"></div>
+  </section>
+
+  <!-- More Products Section -->
+  <section class="more-products-section" style="margin-top: 60px;">
+    <div style="margin-bottom: 24px;">
+      <h2 style="font-size: 26px; font-weight: 800;">More Products</h2>
+      <p style="color: var(--text-secondary); font-size: 14px; margin-top: 4px;">Discover other footwear styles from our collection.</p>
+    </div>
+    <div class="grid-products" id="moreProductsGrid"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="products pictures/logo.jpeg" alt="Logo" class="logo-img">
+        </a>
+        <p>Premium footwear engineered for performance, comfort, and uncompromising design identity.</p>
+        <div class="footer-phone">Phone: 03-232233839</div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="orders.html">My Orders</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+          <li><a href="contact.html">Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Payment Methods</h4>
+        <ul>
+          <li>Cash on Delivery</li>
+          <li>JazzCash Online</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Footwear. All rights reserved.</p>
+      <p>Rs. 240 Flat Shipping Across Pakistan</p>
+    </div>
+  </div>
+</footer>
+
+<script src="shop.js"></script>
+<script>
+  let currentProduct = null;
+  let currentQty = 1;
+  let selectedRating = 5;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const urlParams = new URLSearchParams(window.location.search);
+    const pid = urlParams.get('id') || 'apex-01';
+    
+    currentProduct = window.APEX.PRODUCTS.find(p => p.id === pid) || window.APEX.PRODUCTS[0];
+    renderProductDetails();
+    renderReviews();
+    renderMoreProducts();
+    setRating(5);
+
+    // Pre-fill user name in review form if signed in
+    const session = window.APEX.getCustomerSession();
+    if (session && session.name) {
+      document.getElementById('reviewAuthor').value = session.name;
+    }
+  });
+
+  function renderMoreProducts() {
+    const container = document.getElementById('moreProductsGrid');
+    if (!container || !window.APEX || !window.APEX.PRODUCTS) return;
+
+    const moreProducts = window.APEX.PRODUCTS
+      .filter(p => p.id !== (currentProduct ? currentProduct.id : ''))
+      .slice(0, 4);
+
+    container.innerHTML = moreProducts.map(p => `
+      <div class="product-card">
+        <div class="product-card-img-wrap" onclick="openProductDetails('${p.id}')">
+          <img src="${p.images[0]}" alt="${p.name}" class="product-card-img">
+        </div>
+        <div class="product-card-body">
+          <span class="product-card-category">${p.category}</span>
+          <div class="product-card-title" onclick="openProductDetails('${p.id}')">${p.name}</div>
+          <div class="product-card-price">Rs. ${p.price.toLocaleString()}</div>
+          <div class="product-card-actions">
+            <button class="btn btn-outline btn-sm" onclick="window.APEX.addToCart('${p.id}')">Add to Cart</button>
+            <button class="btn btn-primary btn-sm" onclick="window.APEX.buyNow('${p.id}')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function renderProductDetails() {
+    if (!currentProduct) return;
+
+    document.getElementById('pdpBreadcrumbTitle').textContent = currentProduct.name;
+    document.getElementById('pdpCategory').textContent = currentProduct.category;
+    document.getElementById('pdpTitle').textContent = currentProduct.name;
+    document.getElementById('pdpPrice').textContent = `Rs. ${currentProduct.price.toLocaleString()}`;
+    document.getElementById('pdpDesc').textContent = currentProduct.description;
+    document.getElementById('pdpQtyVal').textContent = '1';
+
+    // Main Image
+    const mainImg = document.getElementById('pdpMainImg');
+    mainImg.src = currentProduct.images[0];
+    mainImg.alt = currentProduct.name;
+
+    // Gallery Thumbnails
+    const thumbsRow = document.getElementById('pdpThumbnailsRow');
+    if (currentProduct.images.length > 1) {
+      thumbsRow.innerHTML = currentProduct.images.map((imgSrc, idx) => `
+        <div class="pdp-thumb ${idx === 0 ? 'active' : ''}" onclick="switchAngle('${imgSrc}', this)">
+          <img src="${imgSrc}" alt="${currentProduct.name} Angle ${idx + 1}">
+        </div>
+      `).join('');
+    } else {
+      thumbsRow.innerHTML = '';
+    }
+
+    // Button actions
+    document.getElementById('pdpAddToCartBtn').onclick = () => {
+      window.APEX.addToCart(currentProduct.id, currentQty);
+    };
+
+    document.getElementById('pdpBuyNowBtn').onclick = () => {
+      window.APEX.buyNow(currentProduct.id, currentQty);
+    };
+  }
+
+  function switchAngle(imgSrc, thumbEl) {
+    document.getElementById('pdpMainImg').src = imgSrc;
+    document.querySelectorAll('.pdp-thumb').forEach(t => t.classList.remove('active'));
+    thumbEl.classList.add('active');
+  }
+
+  function adjustPdpQty(delta) {
+    currentQty += delta;
+    if (currentQty < 1) currentQty = 1;
+    document.getElementById('pdpQtyVal').textContent = currentQty;
+  }
+
+  function setRating(stars) {
+    selectedRating = stars;
+    const starSpans = document.querySelectorAll('#starPicker span');
+    starSpans.forEach((span, idx) => {
+      if (idx < stars) {
+        span.classList.add('active');
+      } else {
+        span.classList.remove('active');
+      }
+    });
+  }
+
+  function renderReviews() {
+    if (!currentProduct) return;
+    const reviews = window.APEX.getReviews(currentProduct.id);
+    const container = document.getElementById('reviewsListContainer');
+
+    if (!reviews || reviews.length === 0) {
+      container.innerHTML = `
+        <div style="text-align: center; padding: 30px; color: var(--text-muted);">
+          No reviews yet for this product. Be the first to leave a review!
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = reviews.map(r => `
+      <div class="review-item">
+        <div class="review-item-header">
+          <div class="review-item-name">${r.name}</div>
+          <div class="review-item-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}</div>
+        </div>
+        <div class="review-item-date">${r.date}</div>
+        <div class="review-item-text" style="margin-top: 6px;">${r.comment}</div>
+      </div>
+    `).join('');
+  }
+
+  function handleReviewSubmit(e) {
+    e.preventDefault();
+    if (!currentProduct) return;
+
+    const author = document.getElementById('reviewAuthor').value.trim();
+    const text = document.getElementById('reviewText').value.trim();
+
+    if (!author || !text) return;
+
+    const newReview = {
+      name: author,
+      rating: selectedRating,
+      date: 'Just now',
+      comment: text
+    };
+
+    window.APEX.addReview(currentProduct.id, newReview);
+    window.APEX.showToast('Thank you! Your review has been published.');
+    
+    document.getElementById('reviewText').value = '';
+    renderReviews();
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Products · APEX Footwear</title>
+<meta name="description" content="Browse our complete collection of high-performance sneakers, running shoes, boots, and casual footwear.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="products pictures/logo.png" alt="Logo" class="logo-img">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="products.html" class="nav-link active">Products</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-nav-auth auth-toggle-btn">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="signin-btn-text">Sign In</span>
+      </button>
+      <button class="icon-btn cart-toggle-btn" aria-label="View Cart">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.5 3h2l2.7 12.6a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+        <span class="cart-badge" style="display:none;">0</span>
+      </button>
+      <a href="orders.html" class="icon-btn" aria-label="View Orders" title="View Orders">
+        <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="mobile-link">Home</a>
+  <a href="products.html" class="mobile-link active">Products</a>
+  <a href="about.html" class="mobile-link">About</a>
+  <a href="contact.html" class="mobile-link">Contact</a>
+  <a href="#" class="mobile-link auth-toggle-btn">Sign In / Account</a>
+</div>
+
+<main>
+  <!-- HERO (Matches Contact Page Background Style) -->
+  <section class="contact-hero" style="padding-top: 40px; padding-bottom: 50px;">
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div class="wrap" style="position: relative; z-index: 2;">
+      <span class="hero-eyebrow">New Arrivals Available</span>
+      <h1 class="hero-heading" style="font-size: clamp(32px, 4.5vw, 52px);">
+        <span class="line line-1">We Believe In The Power Of</span>
+        <span class="line line-2">The Perfect Step</span>
+      </h1>
+      <p class="hero-desc" style="max-width: 680px; margin-top: 20px;">
+        Founded with a singular mission, our brand was born from a clear principle: high-performance footwear should never make you choose between futuristic design and uncompromising comfort. Every pair is crafted to support your stride and elevate your style.
+      </p>
+    </div>
+  </section>
+
+  <!-- Search & Filters -->
+  <div class="wrap" style="margin-top: 40px; margin-bottom: 60px;">
+    <div style="display: flex; align-items: center;  flex-wrap: wrap; gap: 20px; margin-bottom: 24px;">
+      <h2 style="font-size: clamp(24px, 3vw, 32px); font-weight: 800; color: #fff; margin: 0;">Search Products</h2>
+      <div style="flex: 1; max-width: 400px; min-width: 240px;">
+        <input type="text" id="pSearchInput" class="search-input" placeholder="Search by model or category…">
+      </div>
+    </div>
+    
+    <div class="category-chips" id="categoryChips" style="margin-bottom: 32px;">
+      <button class="chip active" data-cat="All">All Products</button>
+      <button class="chip" data-cat="Sneakers">Sneakers</button>
+      <button class="chip" data-cat="Running">Running</button>
+      <button class="chip" data-cat="Boots">Boots</button>
+      <button class="chip" data-cat="Casual">Casual</button>
+      <button class="chip" data-cat="Sandals">Sandals</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="grid-products" id="productsGrid"></div>
+  </div>
+</main>
+
+<footer class="footer" style="margin-top: 20px;">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="products pictures/logo.png" alt="Logo" class="logo-img">
+        </a>
+        <p>Premium footwear engineered for performance, comfort, and uncompromising design identity.</p>
+        <div class="footer-phone">Phone: 03-232233839</div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="orders.html">My Orders</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+          <li><a href="contact.html">Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Payment Methods</h4>
+        <ul>
+          <li>Cash on Delivery</li>
+          <li>JazzCash Online</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Footwear. All rights reserved.</p>
+      <p>Rs. 240 Flat Shipping Across Pakistan</p>
+    </div>
+  </div>
+</footer>
+
+<script src="shop.js"></script>
+<script>
+  let activeCategory = 'All';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderProducts();
+
+    // Search filter
+    document.getElementById('pSearchInput').addEventListener('input', () => {
+      renderProducts();
+    });
+
+    // Category filter chips
+    document.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+        activeCategory = chip.dataset.cat;
+        renderProducts();
+      });
+    });
+  });
+
+  function renderProducts() {
+    const searchVal = document.getElementById('pSearchInput').value.toLowerCase().trim();
+    const grid = document.getElementById('productsGrid');
+    
+    const filtered = window.APEX.PRODUCTS.filter(p => {
+      const matchCat = activeCategory === 'All' || p.category === activeCategory;
+      const matchSearch = !searchVal || p.name.toLowerCase().includes(searchVal) || p.category.toLowerCase().includes(searchVal);
+      return matchCat && matchSearch;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = `
+        <div style="grid-column: 1/-1; text-align: center; padding: 60px 20px; background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border);">
+          <h3>No products found</h3>
+          <p style="margin-top: 8px;">Try adjusting your search query or selected category filter.</p>
+        </div>
+      `;
+      return;
+    }
+
+    grid.innerHTML = filtered.map(p => `
+      <div class="product-card">
+        <div class="product-card-img-wrap" onclick="openProductDetails('${p.id}')">
+          <img src="${p.images[0]}" alt="${p.name}" class="product-card-img">
+        </div>
+        <div class="product-card-body">
+          <span class="product-card-category">${p.category}</span>
+          <div class="product-card-title" onclick="openProductDetails('${p.id}')">${p.name}</div>
+          <div class="product-card-price">Rs. ${p.price.toLocaleString()}</div>
+          <div class="product-card-actions">
+            <button class="btn btn-outline btn-sm" onclick="window.APEX.addToCart('${p.id}')">Add to Cart</button>
+            <button class="btn btn-primary btn-sm" onclick="window.APEX.buyNow('${p.id}')">Buy Now</button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openProductDetails(id) {
+    window.location.href = `product.html?id=${id}`;
+  }
+</script>
+</body>
+</html>
+

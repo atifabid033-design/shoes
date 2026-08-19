@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders · APEX Footwear</title>
+<meta name="description" content="View and manage your placed orders, delivery status, and order details.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<header class="navbar" id="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="logo">
+      <img src="products pictures/logo.png" alt="Logo" class="logo-img">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link">Home</a></li>
+      <li><a href="products.html" class="nav-link">Products</a></li>
+      <li><a href="about.html" class="nav-link">About</a></li>
+      <li><a href="contact.html" class="nav-link">Contact</a></li>
+    </ul>
+    <div class="nav-actions">
+      <button class="btn-nav-auth auth-toggle-btn">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="signin-btn-text">Sign In</span>
+      </button>
+      <button class="icon-btn cart-toggle-btn" aria-label="View Cart">
+        <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.5 3h2l2.7 12.6a2 2 0 0 0 2 1.6h8.1a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
+        <span class="cart-badge" style="display:none;">0</span>
+      </button>
+      <a href="orders.html" class="icon-btn" aria-label="View Orders" title="View Orders">
+        <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" class="mobile-link">Home</a>
+  <a href="products.html" class="mobile-link">Products</a>
+  <a href="about.html" class="mobile-link">About</a>
+  <a href="contact.html" class="mobile-link">Contact</a>
+  <a href="#" class="mobile-link auth-toggle-btn">Sign In / Account</a>
+</div>
+
+<main class="wrap" style="padding-bottom: 80px; margin-top: 80px;">
+  <div class="page-top-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+    <div>
+      <h1>My Orders</h1>
+      <p style="margin-top: 4px;">Track and view your recent order history.</p>
+    </div>
+
+    <!-- Active Orders Filter Tab -->
+    <div style="display: flex; gap: 8px;">
+      <button class="chip active" id="tabActiveOrders" onclick="switchOrderTab('active')">Active Orders</button>
+      <button class="chip" id="tabAllOrders" onclick="switchOrderTab('all')">All History</button>
+    </div>
+  </div>
+
+
+  <!-- Orders Container -->
+  <div class="orders-list" id="ordersList"></div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo">
+          <img src="products pictures/logo.jpeg" alt="Logo" class="logo-img">
+        </a>
+        <p>Premium footwear engineered for performance, comfort, and uncompromising design identity.</p>
+        <div class="footer-phone">Phone: 03-232233839</div>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Care</h4>
+        <ul>
+          <li><a href="orders.html">My Orders</a></li>
+          <li><a href="checkout.html">Checkout</a></li>
+          <li><a href="contact.html">Support</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Payment Methods</h4>
+        <ul>
+          <li>Cash on Delivery</li>
+          <li>JazzCash Online</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Footwear. All rights reserved.</p>
+      <p>Rs. 240 Flat Shipping Across Pakistan</p>
+    </div>
+  </div>
+</footer>
+
+<script src="shop.js"></script>
+<script>
+  let orderFilterMode = 'active';
+  let pendingCancelOrderId = null;
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderMyOrders();
+  });
+
+  function switchOrderTab(mode) {
+    orderFilterMode = mode;
+    document.getElementById('tabActiveOrders').classList.toggle('active', mode === 'active');
+    document.getElementById('tabAllOrders').classList.toggle('active', mode === 'all');
+    renderMyOrders();
+  }
+
+  function renderMyOrders() {
+    // Strictly retrieve orders for the current customer session to enforce order privacy
+    const orders = window.APEX.getOrdersForCustomer();
+    const container = document.getElementById('ordersList');
+
+    const filtered = orders.filter(o => {
+      if (orderFilterMode === 'active') return o.status === 'Active';
+      return true;
+    });
+
+    if (!filtered || filtered.length === 0) {
+      container.innerHTML = `
+        <div style="text-align: center; padding: 60px 20px; background: var(--bg-card); border-radius: var(--radius-md); border: 1px solid var(--border);">
+          <svg viewBox="0 0 24 24" style="width: 52px; height: 52px; color: var(--text-muted); margin-bottom: 14px;"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          <h3>No ${orderFilterMode === 'active' ? 'active' : ''} orders found</h3>
+          <p style="margin: 8px 0 20px;">${orderFilterMode === 'active' ? 'You have no active orders in your account right now.' : 'You have not placed any orders yet.'}</p>
+          <a href="products.html" class="btn btn-primary">Shop Footwear</a>
+        </div>
+      `;
+      return;
+    }
+
+    container.innerHTML = filtered.map(order => `
+      <div class="order-card">
+        <div class="order-card-header">
+          <div>
+            <div class="order-id">Order #${order.orderId}</div>
+            <div class="order-date">Placed on ${order.date}</div>
+          </div>
+          <span class="status-badge ${order.status.toLowerCase()}">${order.status}</span>
+        </div>
+
+        <div class="order-items-grid">
+          ${order.items.map(item => `
+            <div class="order-item-single">
+              <img src="${item.image}" alt="${item.name}" class="order-item-thumb">
+              <div style="flex: 1;">
+                <div style="font-weight: 700; font-size: 15px; color: #fff;">${item.name}</div>
+                <div style="font-size: 13px; color: var(--text-secondary);">Qty: ${item.qty} × Rs. ${item.price.toLocaleString()}</div>
+              </div>
+              <div style="font-weight: 700; font-size: 15px;">Rs. ${(item.price * item.qty).toLocaleString()}</div>
+            </div>
+          `).join('')}
+        </div>
+
+        <div style="padding: 14px 0; border-top: 1px dashed var(--border); margin-top: 14px; font-size: 13.5px; color: var(--text-secondary);">
+          <div><strong>Delivery Address:</strong> ${order.customer.name}, ${order.customer.address}, ${order.customer.city} (${order.customer.phone})</div>
+          <div><strong>Payment Method:</strong> ${order.paymentMethod}</div>
+          ${order.cancellationReason ? `<div style="color: #f87171; margin-top: 6px;"><strong>Cancellation Reason:</strong> ${order.cancellationReason}</div>` : ''}
+        </div>
+
+        <div class="order-card-footer">
+          <div>
+            <span style="font-size: 13px; color: var(--text-muted);">Delivery Fee: Rs. ${order.deliveryCharges} | Total: </span>
+            <span class="order-total-val">Rs. ${order.totalAmount.toLocaleString()}</span>
+          </div>
+
+          ${order.status === 'Active' ? `
+            <button class="btn btn-outline btn-sm" style="border-color: var(--red); color: var(--red);" onclick="openCancelModal('${order.orderId}', event)">Cancel Order</button>
+          ` : ''}
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function openCancelModal(orderId, event) {
+    if (event && event.stopPropagation) event.stopPropagation();
+    pendingCancelOrderId = orderId;
+    document.getElementById('cancelTargetId').textContent = '#' + orderId;
+    document.getElementById('cancelReasonText').value = '';
+    
+    const modal = document.getElementById('cancelOrderModal');
+    if (modal) {
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeCancelModal() {
+    pendingCancelOrderId = null;
+    const modal = document.getElementById('cancelOrderModal');
+    if (modal) {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function closeCancelModalOnBackdrop(e) {
+    if (e.target === document.getElementById('cancelOrderModal')) {
+      closeCancelModal();
+    }
+  }
+
+  function openOrderCancelledModal() {
+    const modal = document.getElementById('orderCancelledModal');
+    if (modal) {
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeOrderCancelledModal() {
+    const modal = document.getElementById('orderCancelledModal');
+    if (modal) {
+      modal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+  }
+
+  function closeOrderCancelledModalOnBackdrop(e) {
+    if (e.target === document.getElementById('orderCancelledModal')) {
+      closeOrderCancelledModal();
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    renderMyOrders();
+
+    const handleOutsideCancelTap = function(e) {
+      const modal = document.getElementById('cancelOrderModal');
+      if (modal && modal.classList.contains('open') && e.target === modal) {
+        closeCancelModal();
+      }
+      const modal2 = document.getElementById('orderCancelledModal');
+      if (modal2 && modal2.classList.contains('open') && e.target === modal2) {
+        closeOrderCancelledModal();
+      }
+    };
+    document.addEventListener('click', handleOutsideCancelTap);
+    document.addEventListener('pointerdown', handleOutsideCancelTap);
+  });
+
+  function handleConfirmCancel(e) {
+    e.preventDefault();
+    if (!pendingCancelOrderId) return;
+
+    const reason = document.getElementById('cancelReasonText').value.trim() || 'Cancelled by customer';
+
+    const orders = window.APEX.getOrdersForCustomer();
+    const targetOrder = orders.find(o => String(o.orderId) === String(pendingCancelOrderId));
+    if (targetOrder) {
+      targetOrder.status = 'Cancelled';
+      targetOrder.cancellationReason = reason;
+      window.APEX.updateOrderForCustomer(orders);
+    }
+
+    closeCancelModal();
+    renderMyOrders();
+    openOrderCancelledModal();
+  }
+</script>
+
+<!-- Cancel Order Modal Popup -->
+<div class="modal-backdrop" id="cancelOrderModal" onclick="closeCancelModalOnBackdrop(event)">
+  <div class="modal-card" style="max-width: 480px; width: 100%; margin: auto;" onclick="event.stopPropagation()">
+    <button class="modal-close-btn" onclick="closeCancelModal()" aria-label="Close">&times;</button>
+    <h3 class="modal-title">Cancel Order</h3>
+    <p class="modal-desc">Please enter the reason for cancelling order <strong id="cancelTargetId"></strong>.</p>
+    
+    <form onsubmit="handleConfirmCancel(event)">
+      <div class="form-group">
+        <label>Reason for Cancellation *</label>
+        <textarea id="cancelReasonText" required placeholder="Type your cancellation reason here..." class="form-control" rows="4"></textarea>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px;">
+        <button type="button" class="btn btn-outline" onclick="closeCancelModal()">Close / Back</button>
+        <button type="submit" class="btn btn-primary" style="background: var(--red);">Cancel Order</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Order Cancelled Modal Popup -->
+<div class="modal-backdrop" id="orderCancelledModal" onclick="closeOrderCancelledModalOnBackdrop(event)">
+  <div class="modal-card" style="text-align: center; max-width: 460px; width: 100%; margin: auto;" onclick="event.stopPropagation()">
+    <button class="modal-close-btn" onclick="closeOrderCancelledModal()" aria-label="Close">&times;</button>
+    <div style="width: 64px; height: 64px; border-radius: 50%; background: rgba(248, 113, 113, 0.15); color: #f87171; display: flex; align-items: center; justify-content: center; margin: 0 auto 18px;">
+      <svg viewBox="0 0 24 24" style="width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;">
+        <circle cx="12" cy="12" r="10"/>
+        <line x1="15" y1="9" x2="9" y2="15"/>
+        <line x1="9" y1="9" x2="15" y2="15"/>
+      </svg>
+    </div>
+    <h2 class="modal-title" style="font-size: 24px; color: #fff; margin-bottom: 8px;">Order Cancelled</h2>
+    <p class="modal-desc" style="font-size: 14px; color: var(--text-secondary); margin-bottom: 24px;">Your order has been successfully cancelled.</p>
+    <div>
+      <a href="index.html" class="btn btn-primary btn-block" style="padding: 14px; font-size: 15px;">Back to Home Page</a>
+    </div>
+  </div>
+</div>
+</body>
+</html>
